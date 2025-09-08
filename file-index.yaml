@@ -1,0 +1,4 @@
+version: 0.7
+index_id: file-index
+doc_mapping:
+  mode: dynamic
