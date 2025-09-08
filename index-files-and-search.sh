@@ -1,6 +1,6 @@
 #!/bin/bash
 
-recollindex > /dev/null 2>&1
+#recollindex > /dev/null 2>&1
 
 # Create JSONL
 recollq -a $1 | grep bytes | \
@@ -23,8 +23,13 @@ EOF
 ./quickwit index ingest --index file-index --input-path ./files.jsonl --force > /dev/null 2>&1
 
 # Search
-curl -ks 'http://localhost:7280/api/v1/file-index/search/?query=ftype:application/pdf' | jq
-curl -ks 'http://localhost:7280/api/v1/file-index/search/?query=ftype:audio/ogg' | jq
+curl -ks 'http://localhost:7280/api/v1/file-index/search/?query=ftype:application/pdf' | jq -r .hits[].fpath
+curl -ks 'http://localhost:7280/api/v1/file-index/search/?query=ftype:text/plain' | jq -r .hits[].fpath
+curl -ks 'http://localhost:7280/api/v1/file-index/search/?query=ftype:text/markdown' | jq -r .hits[].fpath
+curl -ks 'http://localhost:7280/api/v1/file-index/search/?query=ftype:audio/ogg' | jq -r .hits[].fpath
+curl -ks 'http://localhost:7280/api/v1/file-index/search/?query=ftype:audio/flac' | jq -r .hits[].fpath
+curl -ks 'http://localhost:7280/api/v1/file-index/search/?query=ftype:audio/mp3' | jq -r .hits[].fpath
+curl -ks 'http://localhost:7280/api/v1/file-index/search/?query=ftype:audio/mp4' | jq -r .hits[].fpath
 
 # Delete index
 curl -XDELETE 'http://localhost:7280/api/v1/indexes/file-index' > /dev/null 2>&1
